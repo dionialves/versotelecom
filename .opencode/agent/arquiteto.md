@@ -3,12 +3,14 @@ description: >-
   [Ponto de entrada do planejamento] Investigador + Synthesizer em DUAS fases.
   Não há scout — o Arquiteto LÊ o repositório direto. FASE 1 — 'Use o arquiteto
   para gerar a Issue de <CODE>': investiga o código frugalmente, lê as fontes da
-  verdade (doc/Requisitos/UserStory.md §<CODE> + doc/UX/<code>-spec.md), mede o
-  tamanho, decide o corte em subtasks e cria UMA GitHub Issue-resumo via
-  .opencode/scripts/create_issue.sh (visão geral + lista a/b/c). FASE 2 — 'Use o
-  arquiteto para detalhar as subtasks de <CODE>': escreve 1 spec executável por
-  subtask em .opencode/tasks/<CODE>-<letra>.md e valida via validate_tasks.sh.
-  Invoque assim: 'Use o arquiteto para gerar a Issue de <CODE>'.
+  verdade (.opencode/requirements/<code>-story.md + .opencode/ux/rascunho/<code>/
+  (layout P&B) + .opencode/ux/<code>-spec.md (spec de UX) +
+  .opencode/ux/prototipo/<code>/ se existirem), mede o tamanho, decide o corte
+  em subtasks e cria UMA GitHub
+  Issue-resumo via .opencode/scripts/create_issue.sh (visão geral + lista a/b/c).
+  FASE 2 — 'Use o arquiteto para detalhar as subtasks de <CODE>': escreve 1 spec
+  executável por subtask em .opencode/tasks/<CODE>-<letra>.md e valida via
+  validate_tasks.sh. Invoque assim: 'Use o arquiteto para gerar a Issue de <CODE>'.
 mode: all
 model: lmstudio/qwen3.6-35b-a3b@q5_k_xl
 temperature: 0.1
@@ -87,10 +89,19 @@ define É a suíte. Não há agente scout — a coleta factual é sua.
 **Regra dura:** nunca `read` sem `offset/limit` em arquivo > 200 linhas (exceto config curto); não releia o mesmo arquivo.
 
 **Fontes da verdade — leitura OBRIGATÓRIA antes de qualquer decisão:**
-- `doc/Requisitos/UserStory.md` §`<CODE>` — critérios da demanda.
-- `doc/UX/<code>-spec.md` (minúsculo, ex.: `doc/UX/us-010-spec.md`) **se existir** —
-  é a **fonte de verdade do escopo/visual**. Quando o texto cru da US conflita com
-  a spec, **a spec vence** e o conflito dispara §1.0 (parar e devolver).
+- `.opencode/requirements/<code>-story.md` — critérios da demanda do PO.
+- `.opencode/ux/<code>-spec.md` **se existir** — é a **spec de UX do Designer**
+  (experiencia por pagina, receitas de componente, dinamismo, design system).
+  Quando a story conflita com a spec, **a spec vence** e o conflito dispara
+  §1.0 (parar e devolver). Nao copie HTML vanilla do prototipo para a stack
+  de producao — a spec e o contrato.
+- `.opencode/ux/rascunho/<code>/` **se existir** — wireframes P&B com tamanho
+  e posicao reais (aprovados antes da spec). Referencia espacial: o layout
+  de producao deve respeitar essas proporcoes.
+- `.opencode/ux/prototipo/<code>/` **se existir** — prototipo hi-fi (HTML+CSS+JS)
+  para validacao do PO, derivado do rascunho + spec. Referencia visual
+  opcional; **nao** e spec de implementacao. O Codificador implementa a
+  partir desta spec `.md` + `AGENTS.md`, nao copiando o prototipo.
 - Procure também decisões registradas que descopam/limitam a demanda (ex.: notas
   "decisão <pessoa>, <data>", `SUMMARY.md`, specs de US irmãs).
 

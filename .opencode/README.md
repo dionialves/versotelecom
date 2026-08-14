@@ -58,11 +58,14 @@ humano descreve necessidade crua
    ▼                                                             │
 humano revisa PR → ready → merge → Closes #N                     │
                                                                  │
-   Artefato visual: .opencode/ux/<code>-spec.html                │
-   (referenciado pelo Arquiteto, consumido pelo Codificador)     │
+   Designer (3 fases, gates de aprovacao):                                │
+   1. .opencode/ux/rascunho/<code>/            P&B, tamanho/posicao reais │
+   2. .opencode/ux/<code>-spec.md              elementos, dinamismo, cores│
+   3. .opencode/ux/prototipo/<code>/           hi-fi HTML+CSS+JS /tela    │
+   Spec .md = fonte da verdade. Prototipo = validacao PO, nao producao.  │
                                                                  │
-   O Designer pode ser invocado a qualquer momento,               │
-   antes ou apos o Arquiteto, de forma independente.             │
+   O Designer roda antes do Arquiteto em demandas de UI.          │
+   Fase 1 gera TODAS as paginas. Fase 3 e uma tela por invocacao. │
                                                                  │
 ```
 
@@ -93,7 +96,7 @@ Cada subagent carrega o system prompt do seu `.md` e o modelo pinado no frontmat
 ├── .gitignore                  # ignora worktrees/, tmp/, node_modules
 ├── agent/
 │   ├── po.md                   # subagent Product Owner  — elicia requisitos
-│   ├── designer.md             # subagent Designer UX     — specs visuais HTML/CSS
+│   ├── designer.md             # subagent Designer UX — rascunho P&B → spec → prototipo/tela
 │   ├── arquiteto.md            # subagent Arquiteto       — investiga + 2 fases
 │   ├── codificador.md          # subagent Codificador
 │   └── revisor.md              # subagent Revisor
@@ -111,7 +114,10 @@ Cada subagent carrega o system prompt do seu `.md` e o modelo pinado no frontmat
 ├── requirements/               # specs de requisitos (gerados pelo PO)
 ├── tasks/                      # specs de subtask (ver tasks/README.md)
 ├── tmp/                        # bodies/SUMMARY/REVIEW efêmeros (gitignored)
-├── ux/                         # specs visuais HTML/CSS (gerados pelo Designer)
+├── ux/                         # artefatos do Designer (3 fases)
+│   ├── rascunho/<code>/        # FASE 1 — P&B, tamanho e posicao reais
+│   ├── <code>-spec.md          # FASE 2 — elementos, dinamismo, cores
+│   └── prototipo/<code>/       # FASE 3 — hi-fi HTML+CSS+JS (uma tela/vez)
 └── worktrees/                  # 1 por demanda, nomeada pelo <CODE> (gitignored)
 ```
 
@@ -163,8 +169,10 @@ opencode
 # Elicitar requisitos (antes do Arquiteto)
 > Use o PO para especificar US-042
 
-# Criar spec visual (independente, a qualquer momento)
-> Use o designer para criar a spec de US-042
+# Designer — 3 fases (rascunho P&B → spec → prototipo hi-fi por tela)
+> Use o designer para criar os rascunhos de US-042
+> Use o designer para criar a spec tecnica de US-042
+> Use o designer para criar o prototipo da tela home de US-042
 
 # Fase 1 — investigacao + Issue-resumo (opcional)
 > Use o arquiteto para gerar a Issue de US-042
