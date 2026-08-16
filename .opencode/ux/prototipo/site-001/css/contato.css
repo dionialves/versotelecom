@@ -1,0 +1,126 @@
+/* ============================================================
+   VERSO TELECOM · SITE-001 · contato.css
+   Exclusivo da página Contato.
+   Foco: elevação "corporate/tech" com decorações abstratas.
+   ============================================================ */
+
+/* ---------- Hero Contato — visual de chat ---------- */
+.hero__image--contato {
+  width: 100%; max-width: 380px;
+}
+.hero__visual--contato {
+  position: relative;
+  min-height: 280px;
+  background:
+    radial-gradient(600px 300px at 70% 30%, rgba(8,179,236,0.10), transparent 60%),
+    linear-gradient(160deg, #0a2a5e 0%, #061d44 70%);
+  border: 1px solid rgba(8,179,236,0.15);
+  border-radius: 12px;
+  display: grid; place-items: center;
+  overflow: hidden;
+  padding: 40px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.contato__icon {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(8,179,236,0.12);
+  border: 1px solid rgba(8,179,236,0.25);
+  display: grid; place-items: center;
+  animation: contato-pulse 3s ease-in-out infinite;
+}
+@keyframes contato-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(8,179,236,0.3); }
+  50% { box-shadow: 0 0 0 16px rgba(8,179,236,0); }
+}
+.contato__pulse {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.contato__pulse span {
+  position: absolute;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(8,179,236,0.2);
+  animation: contato-ring 3s ease-out infinite;
+}
+.contato__pulse span:nth-child(2) { animation-delay: 1s; }
+.contato__pulse span:nth-child(3) { animation-delay: 2s; }
+@keyframes contato-ring {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* ---------- Seção Canais — grid 2 colunas ---------- */
+.canais {
+  /* fundo branco */
+}
+.canais__grid {
+  display: grid; grid-template-columns: minmax(0, 2fr) 1fr;
+  gap: 48px; align-items: start;
+}
+.canais__right {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  border: 1px solid var(--line);
+}
+.canais__right h2 {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}
+.canais__social-desc {
+  font-size: 0.875rem; color: var(--muted);
+  margin-bottom: 20px;
+}
+.social-cards {
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+/* ---------- CTA Trust — visual ---------- */
+.trust__visual {
+  position: relative;
+  height: 100%; min-height: 340px;
+  background:
+    radial-gradient(400px 300px at 30% 70%, rgba(6,68,168,0.12), transparent 60%),
+    linear-gradient(160deg, #0a2a5e 0%, #061d44 70%);
+  border-radius: var(--radius-md);
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.trust__clock, .trust__check {
+  position: absolute;
+  display: grid; place-items: center;
+  opacity: 0.7;
+}
+.trust__clock {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: rgba(8,179,236,0.1);
+  border: 1px solid rgba(8,179,236,0.2);
+  top: 20%; left: 20%;
+  animation: trust-spin 20s linear infinite;
+}
+.trust__check {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(23,138,80,0.15);
+  border: 1px solid rgba(23,138,80,0.3);
+  bottom: 20%; right: 20%;
+}
+@keyframes trust-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1024px) {
+  .canais__grid { grid-template-columns: 1fr; }
+  .canais__right { max-width: 400px; }
+}
+@media (max-width: 768px) {
+  .canais__right { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contato__icon, .contato__pulse span, .trust__clock { animation: none; }
+}

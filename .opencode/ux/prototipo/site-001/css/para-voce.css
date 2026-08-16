@@ -1,0 +1,136 @@
+/* ============================================================
+   VERSO TELECOM · SITE-001 · para-voce.css
+   Exclusivo da página Para Você (B2C).
+   Foco: elevação "corporate/tech" com decorações abstratas.
+   ============================================================ */
+
+/* ---------- Hero B2C — texto à esquerda, foto à direita, altura 480px ---------- */
+.hero.hero--compact {
+  min-height: 480px;
+}
+.hero--compact .hero__inner {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  text-align: left;
+}
+.hero--compact .hero__content { max-width: 560px; }
+.hero--compact .hero__badge,
+.hero--compact .hero__sub { margin-inline: 0; }
+.hero--compact .hero__actions { justify-content: flex-start; }
+.hero--compact .hero__photo img {
+  object-position: 82% 40%;
+}
+
+/* Mantém a foto sobreposta (sem empilhar) para não aumentar a altura */
+@media (max-width: 1024px) {
+  .hero.hero--compact {
+    min-height: 480px;
+    padding-block: 40px;
+    flex-direction: row;
+    align-items: center;
+  }
+  .hero--compact .hero__photo {
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 62%;
+    height: auto;
+    margin-top: 0;
+  }
+  .hero--compact .hero__photo img {
+    object-position: 86% 38%;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 100%);
+  }
+  .hero--compact .hero__photo::after {
+    background: linear-gradient(90deg, var(--verso-navy) 0%, rgba(4, 25, 63, 0.72) 24%, transparent 52%);
+  }
+}
+@media (max-width: 768px) {
+  .hero.hero--compact { min-height: 480px; padding-block: 40px; }
+  .hero--compact .hero__photo { width: 72%; }
+  .hero--compact .hero__photo::after {
+    background: linear-gradient(90deg, var(--verso-navy) 0%, rgba(4, 25, 63, 0.84) 34%, transparent 64%);
+  }
+}
+
+/* ---------- Seção Família — visual abstrato de dispositivos ---------- */
+.fam {
+  background:
+    radial-gradient(500px 300px at 70% 30%, rgba(8,179,236,0.12), transparent 60%),
+    linear-gradient(160deg, #0a2a5e 0%, #061d44 70%);
+  border: 1px solid rgba(8,179,236,0.15);
+  display: grid; place-items: center;
+  overflow: hidden;
+  position: relative;
+}
+.fam__visual { position: relative; z-index: 2; text-align: center; }
+
+.fam__screen {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 24px;
+  width: 320px;
+}
+.fam__bars {
+  display: flex; align-items: flex-end; gap: 4px; height: 48px; margin-bottom: 16px;
+}
+.fam__bars i {
+  flex: 1; border-radius: 3px 3px 0 0;
+  background: var(--gradient-brand);
+  opacity: 0.85;
+}
+.fam__bars i:nth-child(1)  { height: 50%; }
+.fam__bars i:nth-child(2)  { height: 70%; }
+.fam__bars i:nth-child(3)  { height: 40%; }
+.fam__bars i:nth-child(4)  { height: 85%; }
+.fam__bars i:nth-child(5)  { height: 60%; }
+.fam__bars i:nth-child(6)  { height: 90%; }
+.fam__bars i:nth-child(7)  { height: 75%; }
+.fam__bars i:nth-child(8)  { height: 95%; }
+
+.fam__devices { display: flex; justify-content: center; gap: 20px; }
+.fam__dev { opacity: 0.9; }
+
+/* ---------- Telefonia — visual abstrato ---------- */
+.tele {
+  background:
+    radial-gradient(500px 300px at 30% 70%, rgba(6,68,168,0.15), transparent 60%),
+    linear-gradient(160deg, #0a2a5e 0%, #061d44 70%);
+  border: 1px solid rgba(8,179,236,0.15);
+  display: grid; place-items: center;
+  overflow: hidden;
+  position: relative;
+}
+.tele__visual { position: relative; z-index: 2; }
+.tele__icon {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(8,179,236,0.15);
+  border: 1px solid rgba(8,179,236,0.3);
+  display: grid; place-items: center;
+}
+.tele__icon svg { animation: ring 3s ease-in-out infinite; }
+@keyframes ring {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(15deg); }
+  75% { transform: rotate(-15deg); }
+}
+
+/* ---------- Planos — grid responsivo ---------- */
+.plans-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .plans-grid { grid-template-columns: repeat(2, 1fr); }
+  .plans-grid .plan:last-child { grid-column: 1 / -1; max-width: 360px; justify-self: center; width: 100%; }
+}
+@media (max-width: 768px) {
+  .plans-grid { grid-template-columns: 1fr; max-width: 400px; margin-inline: auto; }
+  .plans-grid .plan:last-child { grid-column: auto; max-width: none; }
+  .fam__screen { width: 100%; }
+}
+
+/* ---------- Seção Telefonia — cor de seção ---------- */
+.telefonia { background: var(--surface); }
