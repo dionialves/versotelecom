@@ -739,8 +739,10 @@ Pares verificados (razões medidas):
 - Cards do mesmo tamanho para hierarquias diferentes (o featured do plano deve
   ficar maior; o destaque do portfólio ocupa 2 colunas).
 - Ícones de traço variado: usar uma família de glifos (traço 1.5px, cantos arredondados).
-- Animações além das definidas (carrossel de depoimentos, menu mobile, hover de
-  120ms, reveal on scroll — decisão 11).
+- Animações além das definidas: o conjunto aprovado é carrossel de depoimentos,
+  menu mobile, hover de 120ms, reveal on scroll (decisão 11) e as decorações
+  ambientes do protótipo (decisão 12 — grade, glows, flutuação, mockup, respiração).
+  Fora disso, nada.
 
 ## 7. Inventário de conteúdo mutável
 
@@ -834,6 +836,32 @@ estado final. Divergências adotadas nesta spec:
     Com `prefers-reduced-motion: reduce` a animação é desligada (elementos sempre
     visíveis); sem IntersectionObserver no browser, os elementos também ficam
     visíveis. Solicitado pelo PO (ajuste de protótipo).
+12. **Decoração "corporate/tech" (elevação do protótipo)** — além da animação de
+    reveal (11), o protótipo eleva a linguagem visual mantendo a paleta da decisão 1:
+    (a) hero e CTA Final recebem padrão de grade sutil (linhas de 1px a 3,5% de
+    branco, mascaradas por radial), brilho radial ciano e duas formas circulares
+    flutuantes (eco do símbolo "duas formas que se encontram") — ciclo lento
+    (12s), `aria-hidden`, desligadas com `prefers-reduced-motion`; (b) o hero
+    exibe um **mockup de "Central de Monitoramento"** em CSS puro (gauge de
+    disponibilidade 99,9%, sparkline de tráfego, chips "Link principal / Failover",
+    scan line e ponto "LIVE" pulsante) — os números são ilustrativos, reutilizando
+    o 99,9% já presente nos depoimentos, sem inventar métrica nova; (c) o split do
+    Verso Link 360 mostra um diagrama de convergência (duas formas circulares azul/ciano
+    que se encontram, `mix-blend-mode: screen`, respiração 5s) ecoando a redundância
+    total; (d) botões ganham micro-elevação no hover (translateY -1px, 120ms) e nova
+    variação **ghost** (borda translúcida, para ação secundária sobre navy); (e)
+    carrossel de depoimentos com máscara de degradê nas bordas. Tudo respeita
+    `prefers-reduced-motion` e o limite de 120ms dos hovers. Solicitado pelo PO.
+13. **Placeholders de asset no protótipo** — enquanto chegam os insumos da
+    pendência §8, o protótipo usa: (a) **wordmarks em texto** para os logos de
+    clientes (Klabin, Alfa, MAXSUL, ArcelorMittal, Banco do Brasil — cada um com
+    tratamento tipográfico próprio, opacidade 0,85→1 no hover) em vez de `<img>`;
+    (b) **avatares com iniciais** em círculo (chip `#E3ECFB`) no lugar das fotos de
+    depoimento; (c) **Inter sem CDN** — a fonte fica declada na stack
+    `"Inter", system-ui, ...` e, não havendo Inter local, cai no fallback de
+    sistema (o mecanismo de carregamento é do Arquiteto, §6). Em produção,
+    substituir por: SVGs dos logos (pendência 3), fotos (pendência 4) e a fonte
+    Inter conforme a decisão de stack.
 
 ### Pendências (insumo do cliente / PO)
 1. **CNPJ** — footer. Impacto: barra inferior do footer.

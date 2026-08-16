@@ -1,144 +1,113 @@
-// main.js — SITE-001 · protótipo (home)
-// Só o dinamismo da spec: menu mobile, modal LGPD, banner de cookies, sombra do header.
-// Vanilla, sem fetch, sem frameworks.
+/* ============================================================
+   VERSO TELECOM · SITE-001 · main.js
+   Interações de validação (spec §4/§5 + decisões 10/11).
+   Vanilla, local. Sem analytics, fetch nem frameworks.
+   Produção: injetar GA4 só após aceite do cookie banner.
+    ============================================================ */
+'use strict';
 
-(function () {
-  "use strict";
+document.documentElement.classList.add('js');
 
-  /* ---------- Menu mobile (spec §4.0) ---------- */
-  var hamburger = document.querySelector(".header__hamburger");
-  var mobileMenu = document.querySelector(".header__mobile");
+/* ---------- Header: sombra ao rolar ---------- */
+const header = document.querySelector('.header');
+const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 4);
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
 
-  function setMenu(open) {
-    hamburger.setAttribute("aria-expanded", open ? "true" : "false");
-    hamburger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-    mobileMenu.classList.toggle("is-open", open);
+/* ---------- Menu mobile ---------- */
+const hamburger = document.querySelector('.header__hamburger');
+const panel = document.getElementById('menu-mobile');
+function setMenu(open) {
+  hamburger.setAttribute('aria-expanded', String(open));
+  hamburger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  panel.classList.toggle('is-open', open);
+}
+hamburger.addEventListener('click', () => setMenu(!panel.classList.contains('is-open')));
+panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('click', (e) => {
+  if (panel.classList.contains('is-open') && !header.contains(e.target)) setMenu(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && panel.classList.contains('is-open')) {
+    setMenu(false);
+    hamburger.focus();
   }
+});
 
-  hamburger.addEventListener("click", function () {
-    setMenu(hamburger.getAttribute("aria-expanded") !== "true");
-  });
-
-  // Fecha ao clicar em qualquer link do painel
-  mobileMenu.addEventListener("click", function (e) {
-    if (e.target.closest("a")) setMenu(false);
-  });
-
-  // Escape fecha e devolve o foco ao hambúrguer
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && hamburger.getAttribute("aria-expanded") === "true") {
-      setMenu(false);
-      hamburger.focus();
-    }
-  });
-
-  // Clique fora do header fecha o painel
-  document.addEventListener("click", function (e) {
-    if (hamburger.getAttribute("aria-expanded") !== "true") return;
-    if (!e.target.closest(".header")) setMenu(false);
-  });
-
-  /* ---------- Header ganha shadow-sm ao rolar ---------- */
-  var header = document.querySelector(".header");
-  window.addEventListener("scroll", function () {
-    header.classList.toggle("is-scrolled", window.scrollY > 8);
-  }, { passive: true });
-
-  /* ---------- Banner de cookies (spec §4.0) ----------
-     Exibido só sem consentimento. "Aceitar" grava no localStorage,
-     oculta o banner e injeta o GA4 NAQUELE MOMENTO (nunca antes). */
-  var banner = document.querySelector(".cookie-banner");
-  var CONSENT_KEY = "verso.cookieConsent";
-
-  function hideBanner() {
-    if (banner) banner.remove();
-    document.body.classList.remove("has-cookie-banner");
-    // GA4: injetar script aqui — measurement ID [PENDENTE] (spec §7)
-  }
-
-  if (banner) {
-    if (!localStorage.getItem(CONSENT_KEY)) {
-      document.body.classList.add("has-cookie-banner");
-      banner.querySelector(".cookie-banner__accept").addEventListener("click", function () {
-        localStorage.setItem(CONSENT_KEY, "accepted");
-        hideBanner();
-      });
-    } else {
-      banner.remove();
-    }
-  }
-
-  /* ---------- Modal LGPD (spec §4.0) ---------- */
-  var modal = document.getElementById("modal-lgpd");
-  var closeBtn = modal.querySelector(".modal__close");
-  var lastFocused = null;
-
-  function openModal() {
-    lastFocused = document.activeElement;
-    modal.classList.add("is-open");
-    document.body.style.overflow = "hidden";
-    closeBtn.focus();
-  }
-
-  function closeModal() {
-    modal.classList.remove("is-open");
-    document.body.style.overflow = "";
-    if (lastFocused) lastFocused.focus();
-  }
-
-  document.querySelectorAll(".js-open-lgpd").forEach(function (link) {
-    link.addEventListener("click", function (e) {
-      e.preventDefault();
-      openModal();
+/* ---------- Reveal on scroll (decisão 11) ----------
+   Stagger de 80ms entre filhos de [data-reveal-group]. Sem IO = tudo visível. */
+if ('IntersectionObserver' in window) {
+  const groups = document.querySelectorAll('[data-reveal-group]');
+  groups.forEach((group) => {
+    group.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.setProperty('--reveal-delay', (i * 80) + 'ms');
     });
   });
-
-  closeBtn.addEventListener("click", closeModal);
-  modal.querySelector(".modal__overlay").addEventListener("click", closeModal);
-
-  // Escape fecha; Tab cicla dentro do painel (focus trap)
-  document.addEventListener("keydown", function (e) {
-    if (!modal.classList.contains("is-open")) return;
-    if (e.key === "Escape") {
-      closeModal();
-      return;
-    }
-    if (e.key === "Tab") {
-      var focusables = modal.querySelectorAll("button, a[href]");
-      var first = focusables[0];
-      var last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-  });
-
-  /* ---------- Reveal on scroll (spec §8 decisão 11) ----------
-     Elementos .reveal aparecem (fade + slide) ao entrar na viewport.
-     Filhos de [data-reveal-group] ganham stagger de 80ms.
-     Sem IntersectionObserver → tudo visível (fallback). */
-  var revealEls = document.querySelectorAll(".reveal");
-
-  if ("IntersectionObserver" in window && revealEls.length) {
-    document.querySelectorAll("[data-reveal-group]").forEach(function (group) {
-      group.querySelectorAll(".reveal").forEach(function (el, i) {
-        el.style.transitionDelay = (i * 80) + "ms";
-      });
-    });
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
+          entry.target.classList.add('reveal--visible');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-    revealEls.forEach(function (el) { observer.observe(el); });
+    },
+    { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+  );
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+}
+
+/* ---------- Modal LGPD ---------- */
+const modal = document.getElementById('modal-privacy');
+const panelEl = modal ? modal.querySelector('.modal__panel') : null;
+let lastFocus = null;
+function openModal(trigger) {
+  lastFocus = trigger || document.activeElement;
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal--open');
+  modal.querySelector('.modal__close').focus();
+}
+function closeModal() {
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal--open');
+  if (lastFocus) lastFocus.focus();
+}
+modal && document.querySelectorAll('[data-open-privacy]').forEach((btn) =>
+  btn.addEventListener('click', () => openModal(btn)));
+if (modal) {
+  modal.querySelector('.modal__close').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key === 'Tab') {
+      const focusables = panelEl.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])');
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+}
+
+/* ---------- Banner de cookies (spec §5) ---------- */
+const KEY = 'verso.cookieConsent';
+const banner = document.querySelector('.cookie-banner');
+function hideBanner() { banner.classList.add('is-hidden'); document.body.classList.remove('cookie-banner--visible'); }
+if (banner) {
+  // Sem JS: banner visível. Com JS: oculto se houver consentimento salvo.
+  if (localStorage.getItem(KEY) === 'accepted') {
+    hideBanner();
   } else {
-    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+    document.body.classList.add('cookie-banner--visible');
   }
-})();
+  banner.querySelector('[data-accept]').addEventListener('click', () => {
+    localStorage.setItem(KEY, 'accepted');
+    hideBanner();
+    // Produção: injetar GA4 aqui (medida só depois do aceite).
+  });
+  banner.querySelector('[data-open-privacy]')
+    .addEventListener('click', () => openModal(banner.querySelector('[data-open-privacy]')));
+}
