@@ -1,0 +1,36 @@
+<!-- partials/header.html — fonte da verdade do header (SITE-001)
+     As telas copiam este markup (sem SSI). Se mudar o chrome aqui,
+     atualize as telas já geradas ou avise que ficaram defasadas. -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="/" class="header__logo" aria-label="Verso Telecom — Home">
+      <img src="../../../../doc/verso-net-light.svg" height="40" alt="Verso Telecom">
+    </a>
+    <nav class="header__nav" aria-label="Principal">
+      <a href="/" class="header__nav-link" aria-current="page">Home</a>
+      <a href="/para-voce" class="header__nav-link">Para Você</a>
+      <a href="/para-sua-empresa" class="header__nav-link">Para Sua Empresa</a>
+      <a href="/sobre" class="header__nav-link">Sobre</a>
+      <a href="/contato" class="header__nav-link">Contato</a>
+    </nav>
+    <div class="header__actions">
+      <a class="header__assinante" href="https://sistema.versonet.com.br/accounts/central/login?next=/central/2via/" target="_blank" rel="noopener">Central do Assinante</a>
+      <a class="btn btn--primary" href="https://wa.me/554933400085?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20Verso%20Telecom" target="_blank" rel="noopener"><span class="btn__icon" aria-hidden="true"></span>Fale conosco</a>
+    </div>
+    <button class="header__hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <!-- Painel mobile: 5 nav + pill + CTA (spec §4.0) -->
+  <div class="header__mobile" id="menu-mobile">
+    <div class="header__mobile-inner">
+      <a href="/" class="header__mobile-link" aria-current="page">Home</a>
+      <a href="/para-voce" class="header__mobile-link">Para Você</a>
+      <a href="/para-sua-empresa" class="header__mobile-link">Para Sua Empresa</a>
+      <a href="/sobre" class="header__mobile-link">Sobre</a>
+      <a href="/contato" class="header__mobile-link">Contato</a>
+      <a class="header__assinante header__assinante--mobile" href="https://sistema.versonet.com.br/accounts/central/login?next=/central/2via/" target="_blank" rel="noopener">Central do Assinante</a>
+      <a class="btn btn--primary header__cta-mobile" href="https://wa.me/554933400085?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20Verso%20Telecom" target="_blank" rel="noopener"><span class="btn__icon" aria-hidden="true"></span>Fale conosco</a>
+    </div>
+  </div>
+</header>

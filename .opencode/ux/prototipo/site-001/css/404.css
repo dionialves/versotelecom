@@ -1,0 +1,28 @@
+/* 404.css — SITE-001 · tela de fallback (spec §4 — sem logo na seção) */
+
+.not-found {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  background: var(--white);
+}
+.not-found .container { text-align: center; }
+
+/* "404" decorativo — marca d'água, fora do leitor de tela */
+.not-found__code {
+  display: block;
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--line-hover); /* #C9D4EC */
+}
+.not-found__title {
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+.not-found__text {
+  max-width: 480px;
+  margin: 0 auto 32px;
+  color: var(--muted);
+}

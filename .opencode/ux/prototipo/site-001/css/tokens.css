@@ -1,0 +1,72 @@
+/* tokens.css — SITE-001 · design system (fonte: .opencode/ux/site-001-spec.md §6)
+   Escrito UMA vez; as demais telas reutilizam estes tokens. */
+
+:root {
+  /* Cores da marca (extraídas dos SVGs doc/verso-net-*.svg) */
+  --verso-blue: #0644A8;        /* ação primária em fundo claro */
+  --verso-blue-dark: #003A96;   /* hover do primary */
+  --verso-blue-active: #002D7A; /* active do primary */
+  --verso-cyan: #08B3EC;        /* botão on-dark, acento em navy */
+  --verso-cyan-hover: #27B8F0;  /* hover do on-dark */
+  --verso-cyan-deep: #00A5E1;   /* active do on-dark */
+  --verso-navy: #04193F;        /* hero, CTA Final, footer, banner */
+  --white: #FFFFFF;
+
+  /* Neutros azulados */
+  --ink: #12203A;               /* títulos, valores de contato */
+  --text: #3D4A63;              /* corpo */
+  --muted: #6B7690;             /* labels, legendas, handles */
+  --line: #DDE3EE;              /* bordas de cards, separadores */
+  --line-hover: #C9D4EC;        /* borda de card em hover */
+  --surface: #F4F6FB;           /* seções alternadas, painéis */
+  --chip: #E3ECFB;              /* chips de ícone */
+  --navy-text-light: #C5CFE5;   /* texto secundário sobre navy */
+  --navy-text-faint: #8A97B5;   /* barra inferior do footer */
+  --navy-line: rgba(255, 255, 255, 0.12);
+
+  /* Semânticas */
+  --success: #178A50;           /* checks (só ícone/gráfico) */
+  --error: #C0392B;             /* reserva (site sem formulários) */
+
+  /* Gradiente institucional (só detalhes — nunca fundo de seção) */
+  --gradient-brand: linear-gradient(135deg, #0644A8 0%, #08B3EC 100%);
+
+  /* Tipografia — Inter (fallback de sistema; CDN proibido no protótipo) */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-h1: 2.5rem;            /* 40px · hero */
+  --text-h1-mobile: 1.75rem;    /* 28px */
+  --text-h2: 1.75rem;           /* 28px · seção */
+  --text-h2-mobile: 1.5rem;     /* 24px */
+  --text-h3: 1.25rem;           /* 20px */
+  --text-lead: 1.125rem;        /* 18px · sub do hero */
+  --text-body: 1rem;            /* 16px */
+  --text-small: 0.875rem;       /* 14px */
+  --text-xs: 0.75rem;           /* 12px · barra do footer */
+  --text-btn: 0.9375rem;        /* 15px · botões */
+
+  /* Layout (alinhado ao wire.css aprovado) */
+  --container: 1200px;
+  --header-height: 64px;
+  --hero-min-height: 480px;
+  --section-padding: 64px;
+  --section-padding-mobile: 40px;
+  --gap-grid: 24px;
+  --gap-solutions: 32px;
+  --gap-footer: 40px;
+  --btn-height: 44px;
+  --btn-height-lg: 52px;
+
+  /* Bordas e sombras */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --radius-badge: 4px;
+  --shadow-sm: 0 1px 2px rgba(4, 25, 63, 0.06);
+  --shadow-md: 0 4px 12px rgba(4, 25, 63, 0.10);
+  --shadow-lg: 0 12px 32px rgba(4, 25, 63, 0.16);
+
+  /* Foco visível (WCAG 2.1 AA) */
+  --focus-light: 2px solid var(--verso-blue);
+  --focus-dark: 2px solid var(--verso-cyan);
+}

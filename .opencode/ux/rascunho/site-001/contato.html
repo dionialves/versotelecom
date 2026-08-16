@@ -25,38 +25,96 @@
   </header>
 
   <main>
-    <!-- Hero de contato -->
+    <!-- Hero de contato — texto esquerda, imagem direita -->
     <section class="hero">
-      <div class="container">
-        <h1>Fale com nossos especialistas</h1>
-        <p>Entre em contato via WhatsApp ou telefone para solicitar uma cotacao.</p>
-        <a href="#" class="btn" style="margin-top:16px;">Chamar no WhatsApp</a>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <h1>Fale com nossos especialistas</h1>
+          <p>Estamos prontos para entender suas necessidades e entregar a solucao ideal para sua empresa ou resid&ecirc;ncia.</p>
+        </div>
+        <div class="hero__image"></div>
       </div>
     </section>
 
-    <!-- Informacoes de contato -->
+    <!-- Contato: 2 colunas — esquerda (contato) / direita (redes sociais) -->
     <section class="section">
       <div class="container">
-        <h2>Informacoes de contato</h2>
-        <div class="contact-grid">
-          <div class="contact-card">
-            <h3>Telefone / WhatsApp</h3>
-            <p style="font-size:1.25rem;font-weight:700;margin:8px 0;">(49) 3340-0085</p>
-            <a href="#" class="btn btn--outline" style="height:36px;font-size:0.8125rem;">Abrir WhatsApp</a>
+        <div class="contact-main">
+
+          <!-- COLUNA ESQUERDA — Entre em contato -->
+          <div class="contact-main__left">
+            <h2>Entre em contato</h2>
+
+            <div class="contact-list">
+              <!-- WhatsApp -->
+              <div class="contact-list__item contact-list__item--primary">
+                <div class="contact-list__icon">[icone]</div>
+                <div class="contact-list__text">
+                  <span class="contact-list__label">WhatsApp</span>
+                  <a href="#" class="contact-list__value">(49) 3340-0085</a>
+                </div>
+              </div>
+
+              <!-- Telefone -->
+              <div class="contact-list__item">
+                <div class="contact-list__icon">[icone]</div>
+                <div class="contact-list__text">
+                  <span class="contact-list__label">Telefone</span>
+                  <a href="#" class="contact-list__value">(49) 3340-0085</a>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="contact-list__item">
+                <div class="contact-list__icon">[icone]</div>
+                <div class="contact-list__text">
+                  <span class="contact-list__label">Email</span>
+                  <a href="#" class="contact-list__value">contato@versonet.com.br</a>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="contact-card">
-            <h3>Email</h3>
-            <p style="margin:8px 0;"><strong>Comercial:</strong></p>
-            <p>comercial@verso.net.br</p>
-            <p style="margin:8px 0;"><strong>Geral:</strong></p>
-            <p>contato@versonet.com.br</p>
+
+          <!-- COLUNA DIREITA — Siga nas redes sociais -->
+          <div class="contact-main__right">
+            <h2>Siga nas redes sociais</h2>
+
+            <!-- Facebook -->
+            <a href="#" class="social-card">
+              <div class="social-card__icon">[logo FB]</div>
+              <div class="social-card__info">
+                <div class="social-card__name">Verso Net</div>
+                <div class="social-card__handle">@versonet</div>
+              </div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="#" class="social-card">
+              <div class="social-card__icon">[logo IG]</div>
+              <div class="social-card__info">
+                <div class="social-card__name">Verso Internet</div>
+                <div class="social-card__handle">@versointernet</div>
+              </div>
+            </a>
           </div>
-          <div class="contact-card">
-            <h3>Redes sociais</h3>
-            <p style="margin:12px 0;">
-              <a href="#">Facebook</a> · <a href="#">Instagram</a>
-            </p>
-          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Final — Confiança e comunicação -->
+    <section class="section--alt cta-trust">
+      <div class="container cta-trust__inner">
+        <div class="cta-trust__image"></div>
+        <div class="cta-trust__content">
+          <h2>Voc&ecirc; pode contar com a Verso</h2>
+          <p>Nossa equipe est&aacute; pronta para ouvir sua necessidade e entregar uma solu&ccedil;&atilde;o que funciona. Sem burocracia, sem espera — s&oacute; uma conversa que resolve.</p>
+          <ul class="cta-trust__points">
+            <li>Resposta em at&eacute; 2h &uacute;teis no WhatsApp</li>
+            <li>Suporte t&eacute;cnico 24/7 para clientes corporativos</li>
+            <li>Atendimento personalizado, do primeiro contato &agrave; instala&ccedil;&atilde;o</li>
+          </ul>
+          <a href="#" class="btn btn--lg">Falar no WhatsApp</a>
         </div>
       </div>
     </section>
@@ -85,7 +143,6 @@
       <div>
         <h4>Contato</h4>
         <a href="#">(49) 3340-0085</a>
-        <a href="#">comercial@verso.net.br</a>
         <a href="#">contato@versonet.com.br</a>
         <a href="#">Facebook</a>
         <a href="#">Instagram</a>
@@ -93,7 +150,7 @@
     </div>
     <div class="container">
       <div class="footer__bottom">
-        <span>© 2026 Verso Telecom — CNPJ [PENDENTE]</span>
+        <span>&copy; 2026 Verso Telecom — CNPJ [PENDENTE]</span>
         <a href="#">Politica de Privacidade</a>
       </div>
     </div>
