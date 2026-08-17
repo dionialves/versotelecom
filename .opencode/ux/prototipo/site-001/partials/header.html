@@ -1,0 +1,44 @@
+<!-- ============================================================
+     VERSO TELECOM · header global (fonte da verdade)
+     Copiar este bloco em cada tela. Em "home", só o aria-current muda.
+     ============================================================ -->
+<header class="header" id="topo">
+  <div class="container header__inner">
+    <a class="header__logo" href="/" aria-label="Verso Telecom — Home">
+      <img src="/img/verso-net-light.svg" height="40" alt="Verso NET">
+    </a>
+
+    <nav class="header__nav" aria-label="Navegação principal" id="nav-principal">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/para-voce">Para Você</a>
+      <a href="/para-sua-empresa">Para Sua Empresa</a>
+      <a href="/sobre">Sobre</a>
+      <a href="/contato">Contato</a>
+    </nav>
+
+    <a class="header__assinante"
+       href="https://sistema.versonet.com.br/accounts/central/login?next=/central/2via/"
+       target="_blank" rel="noopener">Central do Assinante</a>
+
+    <button class="header__hamburger" type="button"
+            aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+   <!-- Painel mobile (abaixo do header) -->
+   <div class="header__panel" id="menu-mobile">
+     <nav aria-label="Navegação mobile">
+       <a href="/" aria-current="page">Home</a>
+       <a href="/para-voce">Para Você</a>
+       <a href="/para-sua-empresa">Para Sua Empresa</a>
+       <a href="/sobre">Sobre</a>
+       <a href="/contato">Contato</a>
+     </nav>
+      <div class="header__panel-actions">
+        <a class="header__assinante"
+         href="https://sistema.versonet.com.br/accounts/central/login?next=/central/2via/"
+         target="_blank" rel="noopener">Central do Assinante</a>
+    </div>
+  </div>
+</header>

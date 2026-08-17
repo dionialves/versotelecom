@@ -1,0 +1,47 @@
+/* ============================================================
+   VERSO TELECOM · SITE-001 · sobre.css
+   Exclusivo da página Sobre.
+   ============================================================ */
+
+.hero--sobre .hero__photo img {
+  object-position: 68% 34%;
+}
+
+/* ---------- Seção História — ilustração da missão ---------- */
+.split--tall .split__media { height: 480px; }
+.missao {
+  background: var(--verso-navy);
+  overflow: hidden;
+}
+.missao img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+
+/* ---------- Lead da história ---------- */
+.historia__lead {
+  font-size: 1.125rem; font-weight: 500;
+  color: var(--verso-blue);
+  margin-bottom: 16px;
+}
+
+.split--tall .split__content p { margin-bottom: 16px; }
+
+/* ---------- MVV Grid ---------- */
+.mvv-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1024px) {
+  .mvv-grid { grid-template-columns: repeat(2, 1fr); }
+  .mvv-grid .mvv:last-child { grid-column: 1 / -1; max-width: 400px; justify-self: center; width: 100%; }
+  .split--tall .split__media { height: 360px; }
+}
+@media (max-width: 768px) {
+  .mvv-grid { grid-template-columns: 1fr; max-width: 400px; margin-inline: auto; }
+  .mvv-grid .mvv:last-child { grid-column: auto; max-width: none; }
+  .split--tall .split__media { height: 300px; }
+}
