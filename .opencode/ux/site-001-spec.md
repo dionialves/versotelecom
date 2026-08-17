@@ -41,9 +41,9 @@ Toda seção deve responder, em 5 segundos, à pergunta: "por que uma empresa po
 6 páginas + 404. Navegação plana: todas as páginas acessíveis em 1 clique pelo header.
 
 - **Home** `/` — vitrine B2B + resumo B2C
-- **Para Você** `/para-voce` — planos residenciais + telefonia fixa
+- **Para Você** `/para-voce` — planos residenciais + telefonia móvel e fixa
 - **Para Sua Empresa** `/para-sua-empresa` — portfólio B2B completo + case Klabin
-- **Sobre** `/sobre` — história, missão/visão/valores, fundadores
+- **Sobre** `/sobre` — história, missão/visão/valores
 - **Contato** `/contato` — canais de contato + redes sociais
 - **404** — fallback de rotas inexistentes
 
@@ -115,8 +115,8 @@ como acento de marca (decisão 10).
   estabilidade que seu negócio merece." (0.875rem, `#C5CFE5`, max-width 260px).
 - **Col 2 — Navegação:** Home, Para Você, Para Sua Empresa, Sobre, Contato.
 - **Col 3 — Assinante:** Central do Assinante, 2ª Via do Boleto (mesma URL externa).
-- **Col 4 — Contato:** (49) 3340-0085 (`tel:+554933400085`), comercial@verso.net.br
-  (`mailto:`), contato@versonet.com.br (`mailto:`), Facebook, Instagram.
+- **Col 4 — Contato:** (49) 3340-0085 (`tel:+554933400085`), contato@versonet.com.br
+  (`mailto:`), Facebook, Instagram.
 
 **Títulos de coluna:** Inter 600, 0.875rem, `#FFFFFF`, uppercase, letter-spacing 0.05em, margin-bottom 16px.
 **Links:** 0.875rem, `#C5CFE5`, margin-bottom 8px; hover: `#FFFFFF` + sublinhado.
@@ -207,7 +207,7 @@ dentro do painel (focus trap).
 Não se aplicam — página sem operações de dados (sem estados de vazio, erro ou loading).
 ### Página: Para Você (`/para-voce`)
 **Público:** B2C (pessoas físicas)
-**Objetivo da página:** apresentar os 3 planos residenciais e a telefonia fixa; converter em WhatsApp.
+**Objetivo da página:** apresentar os 3 planos residenciais e a telefonia móvel e fixa; converter em WhatsApp.
 **Rascunho:** `.opencode/ux/rascunho/site-001/para-voce.html`
 
 #### Seções (mesma ordem do rascunho)
@@ -217,10 +217,11 @@ Não se aplicam — página sem operações de dados (sem estados de vazio, erro
      Conectividade estável para toda a família." + CTA "Fale conosco" (WhatsApp) —
      textos do rascunho aprovado.
    - Fundo navy + radial (idêntico ao hero da home); min-height 480px; conteúdo max-width 640px.
-2. **Internet para a família** — info split (imagem 45% à esquerda + texto à direita)
-   - Conteúdo: H2 "Internet que conecta sua família inteira" + 3 parágrafos do rascunho
-     aprovado.
-   - Imagem: stock gratuito (família conectada em casa).
+2. **Tira de serviços** — barra navy logo abaixo do hero, 5 ícones em linha
+   - Itens (ícone line-art branco + label): Fibra · Wi-Fi · Telefonia Móvel ·
+     Telefonia Fixa · Suporte especializado.
+   - Fundo `#04193F`; ícones e labels `#FFFFFF`; borda superior 1px ciano translúcido.
+   - Sem links (faixa informativa). Mobile: scroll horizontal.
 3. **Planos** — grid 3, fundo `#F4F6FB`
    - Conteúdo: H2 "Escolha seu plano" + 3 Card de Plano (receita §5):
      - **500 MB** — R$ 119,90/mes — até 1 roteador Wi-Fi incluso
@@ -229,10 +230,10 @@ Não se aplicam — página sem operações de dados (sem estados de vazio, erro
    - Benefícios de todos os cards: Instalação Gratuita · Wi-Fi Incluso · Suporte especializado.
    - CTA de cada card: "Assinar Agora" (WhatsApp, mesma mensagem genérica do site).
    - Dinamismo: hover eleva o card; featured tem borda 3px `#0644A8` + badge no topo.
-4. **Telefonia Fixa** — info split
-   - Conteúdo: H2 "Telefonia Fixa" + 2 parágrafos do rascunho + CTA "Solicite informações"
+4. **Telefonia móvel e fixa** — info split
+   - Conteúdo: H2 "Telefonia móvel e fixa" + 2 parágrafos do rascunho + CTA "Solicite informações"
      (WhatsApp).
-   - Imagem: stock gratuito (telefone fixo em ambiente doméstico).
+   - Imagem: jovem sorrindo no ônibus usando o celular (telefonia móvel).
 
 ### Página: Sobre (`/sobre`)
 **Público:** todos (visitante que quer confiar antes de contratar)
@@ -248,11 +249,8 @@ Não se aplicam — página sem operações de dados (sem estados de vazio, erro
    - Conteúdo: H2 "Nossa história" + lead "Experiência que conecta, tecnologia que
      transforma." (1.125rem, peso 500, cor `#0644A8`) + 5 parágrafos do texto
      institucional do rascunho (texto aprovado).
-   - A imagem da direita é o **espaço reservado para a foto dos cofundadores** (Andre e
-     Renato, juntos) [PENDENTE: foto fornecida pela Verso; usar placeholder circular
-     neutro até a entrega].
-   - Legenda sob a imagem: "Andre (Comercial) e Renato (Área Técnica) — Cofundadores da
-     Verso Telecom" (0.875rem, italic, `#6B7690`).
+   - Imagem à direita: ilustração não fotorealista da missão (conectar negócios com
+     tecnologia, segurança e alta disponibilidade). Altura 480px.
 3. **Missão, Visão e Valores** — grid 3, fundo `#F4F6FB`
    - Conteúdo: 3 MVV cards (receita §5):
      - **Missão:** "Conectar negócios com tecnologia, segurança e alta disponibilidade."
@@ -754,7 +752,7 @@ da story). Valores padrão entre colchetes.
 | `whatsapp_number` | string | todos os CTAs | [554933400085] |
 | `whatsapp_message` | string | todos os CTAs | ["Olá, gostaria de mais informações sobre os serviços Verso Telecom"] |
 | `phone_display` | string | contato, footer | ["(49) 3340-0085"] |
-| `email_comercial` | string | footer | [comercial@verso.net.br] |
+| `email_comercial` | string | footer | [PENDENTE] |
 | `email_geral` | string | contato, footer, modal LGPD | [contato@versonet.com.br] |
 | `central_url` | string | header, footer | [URL da Central do Assinante] |
 | `facebook_url` / `instagram_url` | string | contato, footer | [URLs das redes] |
@@ -770,8 +768,7 @@ da story). Valores padrão entre colchetes.
 | `depoimentos` | array | home | citação, nome, cargo, foto — copy do rascunho aprovado [PENDENTE: confirmar declarações reais] |
 | `historia_sobre` | text | sobre | texto institucional completo (do rascunho) |
 | `missao` / `visao` / `valores` | string | sobre | definidos no rascunho |
-| `fundadores` | array[2] | sobre | nome, área, foto |
-| `telefonia_fixa` | text | para-voce | descrição |
+| `telefonia` | text | para-voce | descrição móvel e fixa |
 | `cta_trust_points` | array[3] | contato | promessas de atendimento (copy do rascunho aprovado) |
 | `lgpd_text` | text | modal LGPD | texto resumido — [PENDENTE: revisão jurídica] |
 
@@ -813,10 +810,9 @@ estado final. Divergências adotadas nesta spec:
    `#071D49`). A logo é o asset físico aprovado; o resto do site se alinha a ela.
 5. **Logo usada fielmente**: SVGs originais, sem reconstrução do wordmark, sem
    recolorir; fundo da seção deve ser exatamente o fundo embutido no SVG.
-6. **Foto dos fundadores**: foto única dos dois (Andre + Renato) na seção "Nossa
-   história" (imagem de 480px à direita) + legenda com nomes e áreas — o rascunho
-   aprovado consolidou a presença dos fundadores nesse ponto (o grid de fundadores do
-   `wire.css` não foi usado no rascunho final).
+6. **Ilustração da missão** na seção "Nossa história" (imagem de 480px à direita) —
+   representação não fotorealista de conectar negócios com tecnologia, segurança e
+   alta disponibilidade. Sem foto nem legenda dos cofundadores.
 7. **Banner de cookies sem botão "recusar"** (a story define apenas "Aceitar" + link
    da política); consentimento por navegação, GA4 injetado somente após aceite.
 8. **Carrossel de depoimentos** com fallback `prefers-reduced-motion` (scroll manual).
@@ -868,7 +864,7 @@ estado final. Divergências adotadas nesta spec:
 2. **GA4 measurement ID** — analytics. Impacto: nenhum no layout.
 3. **Logos dos clientes** (Klabin, Alfa, MAXSUL, ArcelorMittal, Banco do Brasil +
    demais) em formato para **fundo claro** (SVG/PNG com fundo transparente).
-4. **Fotos dos cofundadores** (Andre e Renato) — placeholder até a entrega.
+4. **Fotos dos cofundadores** (Andre e Renato) — fora da página Sobre neste momento.
 5. **Depoimentos** — o rascunho aprovado traz 6 depoimentos (nomes, cargos e
    citações); confirmar com a Verso que representam declarações reais autorizadas
    antes da publicação (se não, ajustar os textos).

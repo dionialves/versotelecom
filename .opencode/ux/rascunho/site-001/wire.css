@@ -105,6 +105,33 @@ img { display: block; max-width: 100%; }
   max-width: 520px;
 }
 
+/* Tira de servicos — abaixo do hero */
+.icon-strip {
+  background: #333;
+  color: #fff;
+  padding: 24px 0;
+}
+.icon-strip__list {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.icon-strip__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  text-align: center;
+}
+.icon-strip__glyph {
+  width: 28px;
+  height: 28px;
+  background: #ccc;
+  border-radius: 4px;
+}
+
 /* Secoes */
 .section {
   padding: 64px 0;

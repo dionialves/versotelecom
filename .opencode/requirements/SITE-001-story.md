@@ -83,7 +83,7 @@ O site é composto por **6 páginas principais + 404**. Todo o conteúdo é gere
     - **600 MB** — R$ 129,90/mes (até 2 roteadores)
     - **800 MB** — R$ 179,90/mes (até 4 roteadores)
     - *Em todos*: Instalação gratuita + Suporte técnico.
-3.  **Telefonia Fixa**: Seção com descrição e CTA de contato.
+3.  **Telefonia móvel e fixa**: Seção com descrição e CTA de contato.
 
 ### 3.5 Sobre
 **Foco:** Institucional e humano.
@@ -99,7 +99,6 @@ O site é composto por **6 páginas principais + 404**. Todo o conteúdo é gere
 **Foco:** Canais diretos.
 
 - Telefone / WhatsApp: (49) 3340-0085
-- Email Comercial: comercial@verso.net.br
 - Email Geral: contato@versonet.com.br
 - Redes Sociais: Facebook, Instagram.
 - **Restrição**: Sem formulário de contato. Sem endereço físico. Sem mapa.
@@ -164,7 +163,7 @@ Todos os dados abaixo devem estar em um arquivo central para fácil atualizaçã
 - **whatsapp_number**: `554933400085`
 - **whatsapp_message**: `Olá, gostaria de mais informações sobre os serviços Verso Telecom`
 - **phone_display**: `(49) 3340-0085`
-- **email_comercial**: `comercial@verso.net.br`
+- **email_comercial**: `[PENDENTE]`
 - **email_geral**: `contato@versonet.com.br`
 - **central_url**: `https://sistema.versonet.com.br/accounts/central/login?next=/central/2via/`
 - **facebook_url**: `https://facebook.com/versonet`

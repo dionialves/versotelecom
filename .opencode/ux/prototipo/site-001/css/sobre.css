@@ -1,106 +1,23 @@
 /* ============================================================
    VERSO TELECOM · SITE-001 · sobre.css
    Exclusivo da página Sobre.
-   Foco: elevação "corporate/tech" com decorações abstratas.
    ============================================================ */
 
-/* ---------- Hero Sobre — visual de timeline ---------- */
-.hero__image--sobre {
-  width: 100%; max-width: 420px;
-}
-.hero__visual--sobre {
-  min-height: 280px;
-  background:
-    radial-gradient(600px 300px at 70% 30%, rgba(8,179,236,0.10), transparent 60%),
-    linear-gradient(160deg, #0a2a5e 0%, #061d44 70%);
-  border: 1px solid rgba(8,179,236,0.15);
-  border-radius: 12px;
-  display: grid; place-items: center;
-  overflow: hidden;
-  padding: 32px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-}
-.sobre__timeline {
-  display: flex; align-items: center; gap: 8px;
-}
-.timeline__year {
-  font-size: 0.875rem; font-weight: 700; color: var(--verso-cyan);
-  letter-spacing: 0.04em;
-}
-.timeline__bar {
-  width: 60px; height: 3px; border-radius: var(--radius-full);
-  background: var(--gradient-brand);
-  transform-origin: left;
-  animation: timeline-grow 1.2s var(--ease-out) both;
-}
-@keyframes timeline-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.timeline__year-label {
-  font-size: 0.875rem; font-weight: 700; color: #FFFFFF;
-  padding: 4px 12px;
-  border-radius: var(--radius-full);
-  background: rgba(8,179,236,0.15);
-  border: 1px solid rgba(8,179,236,0.3);
+.hero--sobre .hero__photo img {
+  object-position: 68% 34%;
 }
 
-/* ---------- Seção História — visual dos fundadores ---------- */
-.historia {
-  /* fundo branco — a imagem é dark */
-}
+/* ---------- Seção História — ilustração da missão ---------- */
 .split--tall .split__media { height: 480px; }
-.fundadores {
-  background:
-    radial-gradient(500px 300px at 30% 70%, rgba(6,68,168,0.15), transparent 60%),
-    linear-gradient(160deg, #0a2a5e 0%, #061d44 70%);
-  border: 1px solid rgba(8,179,236,0.15);
-  display: grid; place-items: center;
+.missao {
+  background: var(--verso-navy);
   overflow: hidden;
-  position: relative;
 }
-.fundadores__visual {
-  position: relative; z-index: 2;
-  text-align: center;
-  padding: 40px;
-}
-.fundadores__circle {
-  position: relative;
-  display: flex; align-items: center; gap: 0;
-  margin: 0 auto 20px;
-  width: 140px; height: 140px;
-}
-.fundadores__initial {
-  display: grid; place-items: center;
-  width: 78px; height: 78px; border-radius: 50%;
-  font-size: 1.75rem; font-weight: 700; color: #FFFFFF;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-  animation: founder-breathe 5s ease-in-out infinite;
-}
-.fundadores__initial:first-child {
-  background: linear-gradient(135deg, var(--verso-blue), var(--verso-blue-dark));
-  margin-right: -14px;
-}
-.fundadores__initial:last-child {
-  background: linear-gradient(315deg, var(--verso-cyan-deep), var(--verso-cyan));
-  margin-left: -14px;
-  mix-blend-mode: screen;
-}
-.fundadores__plus {
-  position: absolute;
-  left: 50%; top: 50%; transform: translate(-50%, -50%);
-  font-size: 0.75rem; font-weight: 700; color: #FFFFFF;
-  background: rgba(4,25,63,0.6);
-  width: 28px; height: 28px;
-  border-radius: 50%;
-  display: grid; place-items: center;
-  z-index: 3;
-}
-@keyframes founder-breathe {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-.fundadores__caption {
-  font-size: 0.875rem; font-style: italic;
-  color: var(--navy-text);
-  max-width: 280px; margin-inline: auto;
+.missao img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
 }
 
 /* ---------- Lead da história ---------- */
@@ -127,10 +44,4 @@
   .mvv-grid { grid-template-columns: 1fr; max-width: 400px; margin-inline: auto; }
   .mvv-grid .mvv:last-child { grid-column: auto; max-width: none; }
   .split--tall .split__media { height: 300px; }
-  .fundadores__circle { width: 110px; height: 110px; }
-  .fundadores__initial { width: 62px; height: 62px; font-size: 1.375rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .timeline__bar, .fundadores__initial { animation: none; }
 }

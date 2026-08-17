@@ -53,8 +53,8 @@
 
   <main id="conteudo">
 
-<!-- HERO B2B -->
-    <section class="hero reveal" aria-labelledby="hero-title">
+<!-- HERO B2B — texto à esquerda, foto à direita -->
+    <section class="hero hero--photo reveal" aria-labelledby="hero-title">
       <span class="hero__shape hero__shape--b" aria-hidden="true"></span>
       <div class="container hero__inner">
         <div class="hero__content">
@@ -67,50 +67,12 @@
               target="_blank" rel="noopener">Solicite uma cotação</a>
             <a class="btn btn--ghost btn--lg" href="#portfolio">Conhecer portfólio</a>
           </div>
-          <div class="hero__meta" aria-hidden="true">
-            <span>Redundância total</span>
-            <span>SLA garantido</span>
-            <span>Monitoramento 24/7</span>
-          </div>
         </div>
-        <div class="hero__image" aria-hidden="true">
-          <div class="hero__visual">
-            <div class="monitor">
-              <div class="monitor__dots"><i></i><i></i><i></i></div>
-              <span class="monitor__title">Verso · Central de Monitoramento</span>
-              <span class="monitor__live">LIVE</span>
-            </div>
-            <div class="monitor__body">
-              <div class="panel">
-                <div class="panel__head">
-                  <span class="panel__label">Disponibilidade (30 dias)</span>
-                  <span class="panel__value">99,9%<small> SLA</small></span>
-                </div>
-                <div class="gauge"></div>
-              </div>
-              <div class="panel">
-                <div class="panel__head">
-                  <span class="panel__label">Tráfego monitorado</span>
-                </div>
-                <div class="bars">
-                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                </div>
-              </div>
-              <div class="chips">
-                <div class="chip chip--ok">
-                  <span class="chip__dot"></span>
-                  <span><strong>Link principal</strong><small>Ativo · estável</small></span>
-                </div>
-                <div class="chip chip--standby">
-                  <span class="chip__dot"></span>
-                  <span><strong>Failover</strong><small>Standby · pronto</small></span>
-                </div>
-              </div>
-            </div>
-            <div class="monitor__foot">
-              <b>Gestão centralizada</b> · 2 links redundantes sob supervisão
-            </div>
-          </div>
+        <div class="hero__photo" aria-hidden="true">
+          <img src="img/hero-empresarial.jpg"
+               alt=""
+               width="1536" height="1024"
+               loading="eager" decoding="async" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -120,13 +82,10 @@
       <div class="container">
         <div class="split vl360-detalhe reveal">
           <div class="split__media vl360">
-            <div class="vl360__node" aria-hidden="true">
-              <div class="vl360__mark">
-                <span></span><span></span>
-              </div>
-              <div class="vl360__title">Verso Link 360</div>
-              <div class="vl360__sub">Convergência total</div>
-            </div>
+            <img src="img/verso-link-360.jpg"
+                 alt="Diagrama do Verso Link 360: dois links de internet independentes, firewall gerenciado com failover automático e rede interna protegida"
+                 width="1536" height="1024"
+                 loading="lazy" decoding="async">
           </div>
           <div class="split__content">
             <h2>Verso Link 360</h2>
@@ -196,15 +155,11 @@
         <div class="solutions-grid" data-reveal-group>
           <!-- Destaque: Ciber Segurança -->
           <div class="solution solution--featured reveal">
-            <div class="solution__media">
-              <div class="solution__media-inner solution-media--cyber" aria-hidden="true">
-                <div class="cyber__shield" aria-hidden="true">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
-                    <path d="m9 12 2 2 4-4"/>
-                  </svg>
-                </div>
-              </div>
+            <div class="solution__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
             </div>
             <div>
               <h3 class="solution__title">Ciber Segurança</h3>
@@ -214,8 +169,10 @@
 
           <!-- Fibra Óptica -->
           <div class="solution reveal">
-            <div class="solution__media">
-              <div class="solution__media-inner solution-media--fiber" aria-hidden="true"></div>
+            <div class="solution__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h4l3-8 4 16 3-8h6"/>
+              </svg>
             </div>
             <div>
               <h3 class="solution__title">Fibra Óptica</h3>
@@ -225,8 +182,12 @@
 
           <!-- Wi-Fi Corporativo -->
           <div class="solution reveal">
-            <div class="solution__media">
-              <div class="solution__media-inner solution-media--wifi" aria-hidden="true"></div>
+            <div class="solution__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <path d="M12 20h.01"/>
+              </svg>
             </div>
             <div>
               <h3 class="solution__title">Wi-Fi Corporativo</h3>
@@ -236,8 +197,11 @@
 
           <!-- Firewall -->
           <div class="solution reveal">
-            <div class="solution__media">
-              <div class="solution__media-inner solution-media--fw" aria-hidden="true"></div>
+            <div class="solution__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="1"/>
+                <path d="M3 9h18M3 15h18M9 3v6M15 9v6M9 15v6"/>
+              </svg>
             </div>
             <div>
               <h3 class="solution__title">Firewall</h3>
@@ -247,8 +211,14 @@
 
           <!-- Link de Internet -->
           <div class="solution reveal">
-            <div class="solution__media">
-              <div class="solution__media-inner solution-media--link" aria-hidden="true"></div>
+            <div class="solution__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="16" y="16" width="6" height="6" rx="1"/>
+                <rect x="2" y="16" width="6" height="6" rx="1"/>
+                <rect x="9" y="2" width="6" height="6" rx="1"/>
+                <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/>
+                <path d="M12 12V8"/>
+              </svg>
             </div>
             <div>
               <h3 class="solution__title">Link de Internet</h3>
@@ -258,8 +228,14 @@
 
           <!-- Rádio Privado -->
           <div class="solution reveal">
-            <div class="solution__media">
-              <div class="solution__media-inner solution-media--radio" aria-hidden="true"></div>
+            <div class="solution__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
+                <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+                <circle cx="12" cy="12" r="2"/>
+                <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+                <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>
+              </svg>
             </div>
             <div>
               <h3 class="solution__title">Rádio Privado</h3>
@@ -269,8 +245,12 @@
 
           <!-- Monitoramento -->
           <div class="solution reveal">
-            <div class="solution__media">
-              <div class="solution__media-inner solution-media--monitor" aria-hidden="true"></div>
+            <div class="solution__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+                <path d="M6 10h2l2 3 3-6 2 3h3"/>
+              </svg>
             </div>
             <div>
               <h3 class="solution__title">Monitoramento</h3>
@@ -280,8 +260,10 @@
 
           <!-- Cloud Solutions -->
           <div class="solution reveal">
-            <div class="solution__media">
-              <div class="solution__media-inner solution-media--cloud" aria-hidden="true"></div>
+            <div class="solution__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+              </svg>
             </div>
             <div>
               <h3 class="solution__title">Cloud Solutions</h3>
@@ -291,8 +273,10 @@
 
           <!-- Telefonia IP -->
           <div class="solution reveal">
-            <div class="solution__media">
-              <div class="solution__media-inner solution-media--voip" aria-hidden="true"></div>
+            <div class="solution__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
             </div>
             <div>
               <h3 class="solution__title">Telefonia IP</h3>
@@ -350,7 +334,6 @@
           <h4>Contato</h4>
           <ul>
             <li><a href="tel:+554933400085">(49) 3340-0085</a></li>
-            <li><a href="mailto:comercial@verso.net.br">comercial@verso.net.br</a></li>
             <li><a href="mailto:contato@versonet.com.br">contato@versonet.com.br</a></li>
             <li><a href="https://facebook.com/versonet" target="_blank" rel="noopener">Facebook</a></li>
             <li><a href="https://instagram.com/versointernet" target="_blank" rel="noopener">Instagram</a></li>

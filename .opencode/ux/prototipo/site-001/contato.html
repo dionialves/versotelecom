@@ -53,8 +53,8 @@
 
   <main id="conteudo">
 
-<!-- HERO DE CONTATO -->
-    <section class="hero reveal" aria-labelledby="hero-title">
+<!-- HERO DE CONTATO — texto à esquerda, foto à direita -->
+    <section class="hero hero--photo hero--contato reveal" aria-labelledby="hero-title">
       <span class="hero__shape hero__shape--b" aria-hidden="true"></span>
       <div class="container hero__inner">
         <div class="hero__content">
@@ -62,17 +62,11 @@
           <h1 id="hero-title">Fale com nossos <em>especialistas</em></h1>
           <p class="hero__sub">Estamos prontos para entender suas necessidades e entregar a solução ideal para sua empresa ou residência.</p>
         </div>
-        <div class="hero__image hero__image--contato" aria-hidden="true">
-          <div class="hero__visual hero__visual--contato">
-            <div class="contato__icon">
-              <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-              </svg>
-            </div>
-            <div class="contato__pulse">
-              <span></span><span></span><span></span>
-            </div>
-          </div>
+        <div class="hero__photo" aria-hidden="true">
+          <img src="img/hero-contato.jpg"
+               alt=""
+               width="1536" height="1024"
+               loading="eager" decoding="async" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -159,36 +153,30 @@
 
 <!-- CTA TRUST -->
     <section class="cta-trust reveal">
-      <div class="cta-trust__image">
-        <div class="cta-trust__image-inner trust__visual" aria-hidden="true">
-          <div class="trust__clock">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-            </svg>
-          </div>
-          <div class="trust__check">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-            </svg>
-          </div>
+      <div class="container cta-trust__inner">
+        <div class="cta-trust__image">
+          <img src="img/contato-suporte.jpg"
+               alt="Cliente conversando com o suporte da Verso e sendo atendida com tranquilidade"
+               width="1536" height="1024"
+               loading="lazy" decoding="async">
         </div>
-      </div>
-      <div class="cta-trust__content">
-        <h2>Você pode contar com a Verso</h2>
-        <p>Nossa equipe está pronta para ouvir sua necessidade e entregar uma solução que funciona. Sem burocracia, sem espera — só uma conversa que resolve.</p>
-        <ul class="cta-trust__points">
-          <li>Resposta em até 2h úteis no WhatsApp</li>
-          <li>Suporte técnico 24/7 para clientes corporativos</li>
-          <li>Atendimento personalizado, do primeiro contato à instalação</li>
-        </ul>
-        <a class="btn btn--primary btn--lg"
-          href="https://wa.me/554933400085?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20Verso%20Telecom"
-          target="_blank" rel="noopener">
-          Falar no WhatsApp
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1a6.6 6.6 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5.3-.4c.1-.2 0-.3 0-.5l-.7-1.7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.4.5.2 1 .3 1.4.4.5.1 1 .1 1.4.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1Z"/>
-          </svg>
-        </a>
+        <div class="cta-trust__content">
+          <h2>Você pode contar com a Verso</h2>
+          <p>Nossa equipe está pronta para ouvir sua necessidade e entregar uma solução que funciona. Sem burocracia, sem espera — só uma conversa que resolve.</p>
+          <ul class="cta-trust__points">
+            <li>Resposta em até 2h úteis no WhatsApp</li>
+            <li>Suporte técnico 24/7 para clientes corporativos</li>
+            <li>Atendimento personalizado, do primeiro contato à instalação</li>
+          </ul>
+          <a class="btn btn--primary btn--lg"
+            href="https://wa.me/554933400085?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20Verso%20Telecom"
+            target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1a6.6 6.6 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5.3-.4c.1-.2 0-.3 0-.5l-.7-1.7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.4.5.2 1 .3 1.4.4.5.1 1 .1 1.4.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1Z"/>
+            </svg>
+            Falar no WhatsApp
+          </a>
+        </div>
       </div>
     </section>
 
@@ -223,7 +211,6 @@
           <h4>Contato</h4>
           <ul>
             <li><a href="tel:+554933400085">(49) 3340-0085</a></li>
-            <li><a href="mailto:comercial@verso.net.br">comercial@verso.net.br</a></li>
             <li><a href="mailto:contato@versonet.com.br">contato@versonet.com.br</a></li>
             <li><a href="https://facebook.com/versonet" target="_blank" rel="noopener">Facebook</a></li>
             <li><a href="https://instagram.com/versointernet" target="_blank" rel="noopener">Instagram</a></li>
