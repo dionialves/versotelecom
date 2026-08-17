@@ -100,7 +100,6 @@
 .header__nav a:hover { color: var(--verso-blue); }
 .header__nav a:hover::after { transform: scaleX(1); }
 .header__nav a[aria-current="page"] { color: var(--verso-blue); font-weight: 600; }
-.header__nav a[aria-current="page"]::after { display: none; }
 
 .header__assinante {
   grid-column: 3;
@@ -812,69 +811,55 @@ body.modal--open { overflow: hidden; }
 .solution__desc { font-size: 0.875rem; line-height: 1.5; color: var(--text); }
 .solution > div:not(.solution__icon) { min-width: 0; flex: 1; }
 
-/* ---------- Contact List (spec §5 · receita Contact List) ---------- */
-.contact-list { display: flex; flex-direction: column; }
-.contact-list__item {
-  display: flex; align-items: center; gap: 16px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--surface);
+/* ---------- Social Card (spec §5 · receita Social Card) ---------- */
+.social-cards {
+  display: flex; flex-direction: column;
 }
-.contact-list__item:last-child { border-bottom: 0; }
-.contact-list__item--primary {
-  background: var(--surface);
-  border-radius: var(--radius-md);
-  padding: 20px 16px;
-  margin-left: -16px; margin-right: -16px;
-  border-bottom: 0;
-  transition: box-shadow var(--speed-fast) ease, transform var(--speed-fast) ease;
-}
-.contact-list__item--primary:hover {
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-1px);
-}
-.contact-list__icon {
-  display: grid; place-items: center;
-  width: 48px; height: 48px; flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--chip); color: var(--verso-blue);
-}
-.contact-list__label {
-  display: block;
-  font-size: 0.8rem; font-weight: 500; color: var(--muted);
-  margin-bottom: 2px;
-}
-.contact-list__value {
-  font-size: 1.125rem; font-weight: 700; color: var(--ink);
+.social-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
   transition: color var(--speed-fast) ease;
 }
-.contact-list__value:hover { color: var(--verso-blue); text-decoration: underline; }
-
-/* ---------- Social Card (spec §5 · receita Social Card) ---------- */
-.social-card {
-  display: flex; align-items: center; gap: 16px;
-  background: #FFFFFF;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 16px 20px;
-  transition: border-color var(--speed-fast) ease, box-shadow var(--speed-fast) ease,
-    transform var(--speed-fast) ease;
+.social-card:last-child { border-bottom: 0; }
+.social-card__kicker {
+  grid-column: 1;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
 }
-.social-card:hover {
-  border-color: var(--verso-blue);
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-2px);
+.social-card__name {
+  grid-column: 1;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
 }
-.social-card__icon {
-  display: grid; place-items: center;
-  width: 40px; height: 40px; flex-shrink: 0;
-  border-radius: 50%;
-  font-size: 1.25rem;
+.social-card__handle {
+  grid-column: 1;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
-.social-card__icon--fb { background: #1877F2; color: #FFFFFF; }
-.social-card__icon--ig { background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF); color: #FFFFFF; }
-.social-card__info { display: flex; flex-direction: column; }
-.social-card__name { font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
-.social-card__handle { font-size: 0.8rem; color: var(--muted); }
+.social-card::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: center;
+  width: 16px; height: 16px;
+  background: currentColor;
+  color: var(--muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: color var(--speed-fast) ease;
+}
+.social-card:hover .social-card__name,
+.social-card:hover::after { color: var(--verso-blue); }
 
 /* ---------- MVV Card (spec §5 · receita MVV Card) ---------- */
 .mvv {
@@ -892,58 +877,6 @@ body.modal--open { overflow: hidden; }
 }
 .mvv h3 { font-size: 1.25rem; color: var(--ink); margin-bottom: 4px; }
 .mvv p { font-size: 1rem; line-height: 1.6; color: var(--text); }
-
-/* ---------- CTA Trust (spec §5 · receita CTA Trust) ---------- */
-.cta-trust {
-  padding-block: 80px;
-  background: var(--surface);
-}
-.cta-trust__inner {
-  display: grid; grid-template-columns: 420px minmax(0, 1fr);
-  gap: 48px; align-items: center;
-}
-.cta-trust__image {
-  width: 100%; height: 340px;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--verso-navy);
-}
-.cta-trust__image img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: 45% center;
-  display: block;
-}
-.cta-trust__content h2 { margin-bottom: 8px; }
-.cta-trust__content .btn { width: fit-content; }
-.cta-trust__content p {
-  font-size: 1.0625rem; line-height: 1.6; color: var(--text);
-  margin-bottom: 24px;
-}
-.cta-trust__points {
-  display: flex; flex-direction: column; gap: 8px;
-  margin-bottom: 32px;
-}
-.cta-trust__points li {
-  display: flex; align-items: flex-start; gap: 12px;
-  font-size: 0.9375rem; color: var(--ink); line-height: 1.5;
-}
-.cta-trust__points li::before {
-  content: "";
-  width: 16px; height: 16px; flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--verso-blue);
-  margin-top: 4px;
-}
-
-@media (max-width: 1024px) {
-  .cta-trust__inner { grid-template-columns: 1fr; }
-  .cta-trust__image { max-width: 420px; height: 280px; }
-}
-@media (max-width: 768px) {
-  .cta-trust { padding-block: 48px; }
-  .cta-trust__image { max-width: 100%; }
-}
 
 @media (max-width: 1024px) {
   .hero {

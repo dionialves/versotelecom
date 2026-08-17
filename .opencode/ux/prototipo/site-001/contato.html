@@ -6,10 +6,10 @@
   <title>Contato — Fale com a Verso Telecom</title>
   <meta name="description" content="Entre em contato com a Verso Telecom. WhatsApp, telefone e e-mail. Resposta em até 2h úteis no WhatsApp.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='14' cy='20' r='12' fill='%230644A8'/%3E%3Ccircle cx='24' cy='20' r='12' fill='%2308B3EC' fill-opacity='0.88'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/contato.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/contato.css">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -17,15 +17,15 @@
 <!-- HEADER -->
   <header class="header" id="topo">
     <div class="container header__inner">
-      <a class="header__logo" href="home.html" aria-label="Verso Telecom — Home">
-        <img src="../../../../doc/verso-net-light.svg" height="40" alt="Verso NET">
+      <a class="header__logo" href="/" aria-label="Verso Telecom — Home">
+        <img src="/img/verso-net-light.svg" height="40" alt="Verso NET">
       </a>
       <nav class="header__nav" aria-label="Navegação principal">
-        <a href="home.html">Home</a>
-        <a href="para-voce.html">Para Você</a>
-        <a href="para-sua-empresa.html">Para Sua Empresa</a>
-        <a href="sobre.html">Sobre</a>
-        <a href="contato.html" aria-current="page">Contato</a>
+        <a href="/">Home</a>
+        <a href="/para-voce">Para Você</a>
+        <a href="/para-sua-empresa">Para Sua Empresa</a>
+        <a href="/sobre">Sobre</a>
+        <a href="/contato" aria-current="page">Contato</a>
       </nav>
       <a class="header__assinante"
         href="https://sistema.versonet.com.br/accounts/central/login?next=/central/2via/"
@@ -37,11 +37,11 @@
     </div>
     <div class="header__panel" id="menu-mobile">
       <nav aria-label="Navegação mobile">
-        <a href="home.html">Home</a>
-        <a href="para-voce.html">Para Você</a>
-        <a href="para-sua-empresa.html">Para Sua Empresa</a>
-        <a href="sobre.html">Sobre</a>
-        <a href="contato.html" aria-current="page">Contato</a>
+        <a href="/">Home</a>
+        <a href="/para-voce">Para Você</a>
+        <a href="/para-sua-empresa">Para Sua Empresa</a>
+        <a href="/sobre">Sobre</a>
+        <a href="/contato" aria-current="page">Contato</a>
       </nav>
       <div class="header__panel-actions">
         <a class="header__assinante"
@@ -63,7 +63,7 @@
           <p class="hero__sub">Estamos prontos para entender suas necessidades e entregar a solução ideal para sua empresa ou residência.</p>
         </div>
         <div class="hero__photo" aria-hidden="true">
-          <img src="img/hero-contato.jpg"
+          <img src="/img/hero-contato.jpg"
                alt=""
                width="1536" height="1024"
                loading="eager" decoding="async" fetchpriority="high">
@@ -74,109 +74,67 @@
 <!-- CANAIS DE CONTATO — 2 colunas -->
     <section class="section canais">
       <div class="container canais__grid">
-        <!-- COLUNA ESQUERDA — Entre em contato -->
         <div class="canais__left reveal">
+          <span class="eyebrow">Atendimento</span>
           <h2>Entre em contato</h2>
-          <div class="contact-list">
-            <!-- WhatsApp -->
-            <div class="contact-list__item contact-list__item--primary">
-              <div class="contact-list__icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1a6.6 6.6 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5.3-.4c.1-.2 0-.3 0-.5l-.7-1.7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.4.5.2 1 .3 1.4.4.5.1 1 .1 1.4.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1Z"/>
-                </svg>
-              </div>
-              <div class="contact-list__text">
-                <span class="contact-list__label">WhatsApp</span>
-                <a class="contact-list__value"
-                  href="https://wa.me/554933400085?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20Verso%20Telecom"
-                  target="_blank" rel="noopener">(49) 3340-0085</a>
-              </div>
-            </div>
-            <!-- Telefone -->
-            <div class="contact-list__item">
-              <div class="contact-list__icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                </svg>
-              </div>
-              <div class="contact-list__text">
-                <span class="contact-list__label">Telefone</span>
-                <a class="contact-list__value" href="tel:+554933400085">(49) 3340-0085</a>
-              </div>
-            </div>
-            <!-- Email -->
-            <div class="contact-list__item">
-              <div class="contact-list__icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                </svg>
-              </div>
-              <div class="contact-list__text">
-                <span class="contact-list__label">Email</span>
-                <a class="contact-list__value" href="mailto:contato@versonet.com.br">contato@versonet.com.br</a>
-              </div>
-            </div>
-          </div>
+          <p class="canais__lead">O caminho mais rápido é o WhatsApp. Telefone e e-mail também estão disponíveis.</p>
+
+          <a class="channel-wa"
+            href="https://wa.me/554933400085?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20Verso%20Telecom"
+            target="_blank" rel="noopener">
+            <span class="channel-wa__label">WhatsApp</span>
+            <strong class="channel-wa__value">(49) 3340-0085</strong>
+            <span class="channel-wa__meta">Resposta em até 2h úteis</span>
+            <span class="channel-wa__cta">Falar agora
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </span>
+          </a>
+
+          <ul class="channel-dir">
+            <li>
+              <span class="channel-dir__label">Telefone</span>
+              <a href="tel:+554933400085">(49) 3340-0085</a>
+            </li>
+            <li>
+              <span class="channel-dir__label">Email</span>
+              <a href="mailto:contato@versonet.com.br">contato@versonet.com.br</a>
+            </li>
+          </ul>
         </div>
 
-        <!-- COLUNA DIREITA — Redes sociais -->
-        <div class="canais__right reveal">
-          <h2>Siga nas redes sociais</h2>
+        <aside class="canais__right reveal" aria-labelledby="redes-title">
+          <h2 id="redes-title">Siga nas redes sociais</h2>
           <p class="canais__social-desc">Acompanhe nossas novidades e fique por dentro do mundo da conectividade.</p>
           <div class="social-cards">
             <a class="social-card" href="https://facebook.com/versonet" target="_blank" rel="noopener">
-              <div class="social-card__icon social-card__icon--fb">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-                </svg>
-              </div>
-              <div class="social-card__info">
-                <span class="social-card__name">Verso Net</span>
-                <span class="social-card__handle">@versonet</span>
-              </div>
+              <span class="social-card__kicker">Facebook</span>
+              <span class="social-card__name">Verso Net</span>
+              <span class="social-card__handle">@versonet</span>
             </a>
             <a class="social-card" href="https://instagram.com/versointernet" target="_blank" rel="noopener">
-              <div class="social-card__icon social-card__icon--ig">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
-                </svg>
-              </div>
-              <div class="social-card__info">
-                <span class="social-card__name">Verso Internet</span>
-                <span class="social-card__handle">@versointernet</span>
-              </div>
+              <span class="social-card__kicker">Instagram</span>
+              <span class="social-card__name">Verso Internet</span>
+              <span class="social-card__handle">@versointernet</span>
             </a>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
 
-<!-- CTA TRUST -->
-    <section class="cta-trust reveal">
-      <div class="container cta-trust__inner">
-        <div class="cta-trust__image">
-          <img src="img/contato-suporte.jpg"
-               alt="Cliente conversando com o suporte da Verso e sendo atendida com tranquilidade"
-               width="1536" height="1024"
-               loading="lazy" decoding="async">
-        </div>
-        <div class="cta-trust__content">
+<!-- ENCERRAMENTO — promessa + prova -->
+    <section class="cta-close reveal">
+      <div class="container cta-close__inner">
+        <div class="cta-close__copy">
           <h2>Você pode contar com a Verso</h2>
           <p>Nossa equipe está pronta para ouvir sua necessidade e entregar uma solução que funciona. Sem burocracia, sem espera — só uma conversa que resolve.</p>
-          <ul class="cta-trust__points">
-            <li>Resposta em até 2h úteis no WhatsApp</li>
-            <li>Suporte técnico 24/7 para clientes corporativos</li>
-            <li>Atendimento personalizado, do primeiro contato à instalação</li>
-          </ul>
-          <a class="btn btn--primary btn--lg"
-            href="https://wa.me/554933400085?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20Verso%20Telecom"
-            target="_blank" rel="noopener">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1a6.6 6.6 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5.3-.4c.1-.2 0-.3 0-.5l-.7-1.7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.4.5.2 1 .3 1.4.4.5.1 1 .1 1.4.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1Z"/>
-            </svg>
-            Falar no WhatsApp
-          </a>
         </div>
+        <ul class="cta-close__points">
+          <li>Resposta em até 2h úteis no WhatsApp</li>
+          <li>Suporte técnico 24/7 para clientes corporativos</li>
+          <li>Atendimento personalizado, do primeiro contato à instalação</li>
+        </ul>
       </div>
     </section>
 
@@ -187,17 +145,17 @@
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
-          <img src="../../../../doc/verso-net-dark.svg" height="40" alt="Verso NET">
+          <img src="/img/verso-net-dark.svg" height="40" alt="Verso NET">
           <p class="footer__slogan">Internet 100% do tempo: estabilidade que seu negócio merece.</p>
         </div>
         <div>
           <h4>Navegação</h4>
           <ul>
-            <li><a href="home.html">Home</a></li>
-            <li><a href="para-voce.html">Para Você</a></li>
-            <li><a href="para-sua-empresa.html">Para Sua Empresa</a></li>
-            <li><a href="sobre.html">Sobre</a></li>
-            <li><a href="contato.html">Contato</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/para-voce">Para Você</a></li>
+            <li><a href="/para-sua-empresa">Para Sua Empresa</a></li>
+            <li><a href="/sobre">Sobre</a></li>
+            <li><a href="/contato">Contato</a></li>
           </ul>
         </div>
         <div>
@@ -244,6 +202,6 @@
     </div>
   </div>
 
-  <script src="js/main.js" defer></script>
+  <script src="/js/main.js" defer></script>
 </body>
 </html>

@@ -7,18 +7,107 @@
   object-position: 58% 42%;
 }
 
-/* ---------- Seção Canais — grid 2 colunas ---------- */
-.canais {
-  /* fundo branco */
-}
+/* ---------- Canais — contato | redes ---------- */
 .canais__grid {
-  display: grid; grid-template-columns: minmax(0, 2fr) 1fr;
-  gap: 48px; align-items: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: 64px;
+  align-items: start;
 }
+.canais__left .eyebrow { margin-bottom: 12px; }
+.canais__left h2 { margin-bottom: 8px; }
+.canais__lead {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  max-width: 440px;
+  margin-bottom: 32px;
+}
+
+/* WhatsApp — canal primário (navy) */
+.channel-wa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  background: var(--verso-navy);
+  color: #FFFFFF;
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+  margin-bottom: 8px;
+  transition: transform var(--speed-fast) ease, box-shadow var(--speed-fast) ease;
+}
+.channel-wa:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.channel-wa:focus-visible { outline-color: var(--verso-cyan); }
+.channel-wa__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--verso-cyan);
+}
+.channel-wa__value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #FFFFFF;
+}
+.channel-wa__meta {
+  font-size: 0.875rem;
+  color: var(--navy-text);
+  margin-bottom: 16px;
+}
+.channel-wa__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  background: var(--verso-cyan);
+  color: var(--verso-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: background var(--speed-fast) ease;
+}
+.channel-wa:hover .channel-wa__cta { background: var(--verso-cyan-hover); }
+
+/* Telefone e e-mail — diretório tipográfico */
+.channel-dir {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 0;
+}
+.channel-dir li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.channel-dir__label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.channel-dir a {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: color var(--speed-fast) ease;
+}
+.channel-dir a:hover { color: var(--verso-blue); }
+
+/* Painel de redes — separado do contato */
 .canais__right {
   background: var(--surface);
   border-radius: var(--radius-md);
-  padding: 32px 24px;
+  padding: 32px 28px;
   border: 1px solid var(--line);
 }
 .canais__right h2 {
@@ -26,23 +115,81 @@
   font-size: 1.25rem;
 }
 .canais__social-desc {
-  font-size: 0.875rem; color: var(--muted);
-  margin-bottom: 20px;
-}
-.social-cards {
-  display: flex; flex-direction: column; gap: 12px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+  line-height: 1.55;
 }
 
-/* ---------- CTA Trust — foto ---------- */
-.cta-trust__image img {
-  object-position: 42% 30%;
+/* ---------- Encerramento — promessa + 3 fatos ---------- */
+.cta-close {
+  background: var(--surface);
+  padding-block: 64px;
+}
+.cta-close__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+.cta-close__copy h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+.cta-close__copy p {
+  max-width: 560px;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text);
+  margin-bottom: 0;
+}
+.cta-close__points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  width: 100%;
+  margin-top: 32px;
+  padding-top: 32px;
+  position: relative;
+}
+.cta-close__points::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--gradient-line);
+}
+.cta-close__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.cta-close__points li::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230644A8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 /* ---------- Responsivo ---------- */
 @media (max-width: 1024px) {
-  .canais__grid { grid-template-columns: 1fr; }
-  .canais__right { max-width: 400px; }
+  .canais__grid { grid-template-columns: 1fr; gap: 40px; }
+  .canais__right { max-width: 480px; }
+  .cta-close__points { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (max-width: 768px) {
   .canais__right { max-width: none; }
+  .channel-wa { padding: 24px; }
+  .channel-wa__value { font-size: 1.5rem; }
+  .channel-dir li { grid-template-columns: 1fr; gap: 4px; }
+  .cta-close { padding-block: 48px; }
+  .cta-close__copy h2 { font-size: 1.5rem; }
 }

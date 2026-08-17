@@ -82,8 +82,8 @@ descreve **conteúdo, componentes e dinamismo** — o que o P&B não mostra.
   proporção do viewBox), link para `/`. O retângulo branco embutido no SVG coincide
   com o fundo do header (sem "moldura").
 - **Nav:** Home, Para Você, Para Sua Empresa, Sobre, Contato — Inter 500, 0.875rem,
-  cor `#3D4A63`; gap 20px. Hover: cor `#0644A8` + sublinhado 2px. Item ativo:
-  cor `#0644A8`, peso 600, sem sublinhado.
+  cor `#3D4A63`; gap 20px. Hover: cor `#0644A8` + sublinhado 2px (também no item ativo).
+  Item ativo: cor `#0644A8`, peso 600, sem sublinhado até o hover.
 - **Central do Assinante:** pill outline — borda 1px `#0644A8`, texto `#0644A8`
   (Inter 600, 0.8125rem), padding 8px 16px, radius 6px, separada da nav por 16px.
   Hover: fundo `#F4F6FB`. Link externo em nova aba (HU-5: visualmente distinta do menu).
@@ -297,23 +297,25 @@ Não se aplicam — página sem operações de dados (sem estados de vazio, erro
 1. **Hero de contato** — hero com imagem
    - Conteúdo: H1 "Fale com nossos especialistas" + sub do rascunho. Sem CTA no hero
      (a ação fica na seção de canais).
-2. **Canais de contato** — grade 2 colunas (2fr / 1fr), gap 48px
-    - **Coluna esquerda — "Entre em contato":** Contact List (receita §5) com 3 itens
-      (rascunho aprovado; o e-mail comercial fica apenas no footer):
-      1. **WhatsApp** (variação primary, fundo `#F4F6FB`): valor = link
-         `https://wa.me/554933400085?text=<mensagem>` exibido como "(49) 3340-0085".
+2. **Canais de contato** — grade 2 colunas (1.2fr / 0.8fr), gap 64px
+    - **Coluna esquerda — "Entre em contato":** eyebrow "Atendimento" + H2 + lead
+      curto. WhatsApp é o canal primário (card navy, número + "Falar agora").
+      Telefone e e-mail em diretório tipográfico (label + valor, sem ícones de app).
+      1. **WhatsApp** (card navy `#04193F`): valor = link
+         `https://wa.me/554933400085?text=<mensagem>` exibido como "(49) 3340-0085",
+         meta "Resposta em até 2h úteis", CTA interno "Falar agora" (ciano).
       2. **Telefone:** link `tel:+554933400085`, valor "(49) 3340-0085".
       3. **Email:** link `mailto:contato@versonet.com.br`, valor "contato@versonet.com.br".
    - **Coluna direita — "Siga nas redes sociais":** painel `#F4F6FB`, radius 8px,
-     padding 32px 24px: descrição curta (0.875rem, `#6B7690`) + 2 Social Cards
+     padding 32px 28px: descrição curta (0.875rem, `#6B7690`) + 2 Social Cards
      (receita §5): Facebook — "Verso Net" / @versonet; Instagram — "Verso Internet" /
-     @versointernet.
-3. **CTA Trust** — split (imagem 420px à esquerda + texto à direita), fundo `#F4F6FB`
-   - Conteúdo: H2 "Você pode contar com a Verso" + parágrafo do rascunho + lista de 3
-     pontos (bola 16px `#0644A8`, texto 0.9375rem `#12203A`):
-      "Resposta em até 2h úteis no WhatsApp" · "Suporte técnico 24/7 para clientes
-      corporativos" · "Atendimento personalizado, do primeiro contato à instalação"
-      (copy do rascunho aprovado) + CTA variação lg "Falar no WhatsApp" (WhatsApp).
+     @versointernet. Sem logos oficiais das redes (tratamento tipográfico + seta).
+3. **Encerramento** — faixa clara (`#F4F6FB`), sem botão e sem imagem
+   - Acima: H2 "Você pode contar com a Verso" + parágrafo, alinhados à esquerda.
+   - Separador: linha horizontal 4px `--gradient-line`.
+   - Abaixo: 3 fatos em linha (check `#0644A8`): resposta 2h · suporte 24/7 ·
+     atendimento personalizado.
+   - Sem banda navy (não compete com o footer). Sem botão (WhatsApp já está nos canais).
 
 ### Página: 404 (fallback)
 **Objetivo da página:** devolver o visitante à Home sem fricção.
@@ -343,9 +345,9 @@ Não se aplicam — página sem operações de dados (sem estados de vazio, erro
 | Card de Depoimento | Prova social (carrossel) | default, paused (hover) | home |
 | Logo de Cliente | Prova social | default, hover | home |
 | Split (info/360) | Seção imagem + texto | default | home, para-sua-empresa, para-voce, sobre, contato |
-| CTA Final | Banda de conversão | default (botão interno) | home, para-sua-empresa, sobre |
-| CTA Trust | Encerramento da Contato | default, hover | contato |
-| Contact List | Canais de contato | default, hover (links), focus, primary | contato |
+| CTA Final | Banda de conversão | default (botão interno) | home, para-voce, para-sua-empresa, sobre |
+| Canal WhatsApp | Contato primário | default, hover, focus | contato |
+| Diretório de canais | Telefone e e-mail | default, hover (links), focus | contato |
 | Social Card | Redes sociais | default, hover, focus | contato |
 | MVV Card | Missão/Visão/Valores | default | sobre |
 | Banner de Cookies | Consentimento LGPD | visível, aceito (oculto) | todas |
@@ -498,43 +500,39 @@ Não se aplicam — página sem operações de dados (sem estados de vazio, erro
 
 #### CTA Final
 - **Anatomia:** H2 2rem 700 `#FFFFFF` (centralizado, max-width 720px) + parágrafo
-  1.0625rem `#C5CFE5` (max-width 560px) + 1 botão **on-dark**.
+  1.0625rem `#C5CFE5` (max-width 560px) + (variação padrão) 1 botão **on-dark**.
 - **Tokens:** fundo `#04193F`, padding 80px 0, texto centralizado.
 - **Spacing:** gap vertical 16px entre H2, parágrafo e botão.
-- **Estados:** do botão interno (receita Botão/on-dark).
-- **Dinamismo:** o botão é sempre um link `wa.me` (home: "Quero conhecer o Verso Link
-  360"; sobre/pse: "Fale com um especialista").
+- **Variações:** **padrão** (com botão on-dark, texto centralizado). A página Contato
+  não usa CTA Final — o encerramento é uma faixa clara com promessa + 3 fatos.
+- **Estados:** do botão interno (receita Botão/on-dark), quando houver botão.
+- **Dinamismo:** o botão, quando presente, é um link `wa.me` (home: "Quero conhecer o
+  Verso Link 360"; sobre/pse: "Fale com um especialista") ou navegação (home, para
+  `/para-sua-empresa`).
 - **Quando NÃO usar:** mais de 1 vez por página; com 2 botões.
 
-#### CTA Trust
-- **Anatomia:** imagem 420×340px (radius 8px) à esquerda + à direita: H2 2rem `#12203A`
-  + parágrafo 1.0625rem + lista de 3 pontos (bola 16px `#0644A8`, texto 0.9375rem
-  `#12203A`, gap 8px) + botão lg on-white.
-- **Tokens:** seção com fundo `#F4F6FB`, padding 80px 0; gap coluna 48px.
-- **Spacing:** lista com margin-bottom 32px.
-- **Estados:** do botão (primary).
-- **Dinamismo:** botão "Falar no WhatsApp" (link `wa.me`).
-- **Quando NÃO usar:** com mais de 3 pontos (reduzir copy).
-#### Contact List
-- **Anatomia:** item = ícone circular 48px (chip `#E3ECFB` com glifo `#0644A8`) +
-  coluna (label 0.8rem `#6B7690` + valor 1.125rem 700 `#12203A`, que é o link).
-- **Tokens:** fundo branco; item com padding 20px 0 e borda inferior 1px `#F4F6FB`
-  (sem borda no último item).
-- **Spacing:** coluna de itens em flex vertical, gap 0 (a borda separa).
-- **Variações:** **primary** (WhatsApp): item com fundo `#F4F6FB`, radius 8px,
-  padding 20px 16px, margem horizontal -16px, sem borda inferior.
-- **Estados:** default; hover no valor (sublinhado); focus-visible no link
-  (outline 2px `#0644A8` offset 2px).
-- **Dinamismo:** valores são links (`wa.me`, `tel:`, `mailto:`); WhatsApp em nova aba.
-- **Quando NÃO usar:** com mais de 4 itens (quebrar em duas listas).
+#### Canal WhatsApp (primário)
+- **Anatomia:** label uppercase ciano + número 1.75rem + meta + CTA "Falar agora".
+- **Tokens:** fundo `#04193F`, radius 8px, padding 28px 32px; CTA ciano `#08B3EC`
+  texto `#04193F` (on-dark).
+- **Estados:** default, hover (elevação + shadow-lg), focus-visible (outline ciano).
+- **Dinamismo:** o card inteiro é um link `wa.me` em nova aba.
+- **Quando NÃO usar:** fora da página Contato.
+
+#### Diretório de canais
+- **Anatomia:** linha = label 0.8125rem `#6B7690` (96px) + valor-link 1.0625rem 600 `#12203A`.
+- **Tokens:** borda superior 1px `#DDE3EE`; padding 16px 0.
+- **Estados:** hover no valor (`#0644A8`); focus-visible no link.
+- **Dinamismo:** `tel:` e `mailto:`.
+- **Quando NÃO usar:** para o canal primário (WhatsApp).
 
 #### Social Card
-- **Anatomia:** ícone circular 40px (glifo da rede em cor própria) + coluna (nome
-  0.9375rem 600 `#12203A` + handle 0.8rem `#6B7690`).
-- **Tokens:** fundo `#FFFFFF`, borda 1px `#DDE3EE`, radius 8px, padding 16px 20px;
+- **Anatomia:** kicker da rede (uppercase 0.6875rem) + nome 0.9375rem 600 + handle
+  0.8rem `#6B7690` + seta à direita. Sem logos oficiais de Facebook/Instagram.
+- **Tokens:** fundo transparente; borda inferior 1px `#DDE3EE`; padding 16px 0;
   container (painel de redes) em `#F4F6FB`.
-- **Spacing:** cards empilhados com gap 12px.
-- **Estados:** default, hover (borda `#0644A8`, `shadow-sm`), focus-visible.
+- **Spacing:** cards empilhados, sem gap (a borda separa).
+- **Estados:** default, hover (nome e seta `#0644A8`), focus-visible.
 - **Dinamismo:** o card inteiro é um link para a rede (nova aba).
 - **Quando NÃO usar:** com mais de 2 redes (o site só tem Facebook e Instagram).
 
@@ -769,7 +767,7 @@ da story). Valores padrão entre colchetes.
 | `historia_sobre` | text | sobre | texto institucional completo (do rascunho) |
 | `missao` / `visao` / `valores` | string | sobre | definidos no rascunho |
 | `telefonia` | text | para-voce | descrição móvel e fixa |
-| `cta_trust_points` | array[3] | contato | promessas de atendimento (copy do rascunho aprovado) |
+| `cta_final_points` | array[3] | contato | promessas de atendimento (copy do rascunho aprovado) |
 | `lgpd_text` | text | modal LGPD | texto resumido — [PENDENTE: revisão jurídica] |
 
 ## 8. Decisões e pendências
